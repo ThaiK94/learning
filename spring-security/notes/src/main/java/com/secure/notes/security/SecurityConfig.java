@@ -16,6 +16,7 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
+import org.springframework.security.web.csrf.CookieCsrfTokenRepository;
 
 import java.time.LocalDate;
 
@@ -30,15 +31,29 @@ import static org.springframework.security.config.Customizer.withDefaults;
 //        jsr250Enabled = true)
 public class SecurityConfig {
 
-    @Bean
-    SecurityFilterChain defaultSecurityFilterChain(HttpSecurity http, CustomLoggingFilter customLoggingFilter) throws Exception {
-        http.authorizeHttpRequests((requests) ->
-                requests
-                        //.requestMatchers("/api/admin/**").hasRole("ADMIN")
-                        .anyRequest().authenticated());
-        http.csrf(AbstractHttpConfigurer::disable);
+//    @Bean
+//    SecurityFilterChain defaultSecurityFilterChain(HttpSecurity http, CustomLoggingFilter customLoggingFilter) throws Exception {
+//        http.authorizeHttpRequests((requests) ->
+//                requests
+//                        //.requestMatchers("/api/admin/**").hasRole("ADMIN")
+//                        .anyRequest().authenticated());
+//        http.csrf(AbstractHttpConfigurer::disable);
 //        http.addFilterBefore(new CustomLoggingFilter(), UsernamePasswordAuthenticationFilter.class);
 //        http.addFilterAfter(new RequestValidationFilter(), CustomLoggingFilter.class);
+//        //http.formLogin(withDefaults());
+//        http.httpBasic(withDefaults());
+//        return http.build();
+//    }
+
+    @Bean
+    SecurityFilterChain defaultSecurityFilterChain(HttpSecurity http) throws Exception {
+        http.csrf(csrf -> csrf.csrfTokenRepository(CookieCsrfTokenRepository.withHttpOnlyFalse()));
+        //        http.csrf(AbstractHttpConfigurer::disable);
+        http.authorizeHttpRequests((requests) ->
+                requests
+                        .requestMatchers("/api/admin/**").hasRole("ADMIN")
+                        .requestMatchers("/api/csrf-token").permitAll()
+                        .anyRequest().authenticated());
         //http.formLogin(withDefaults());
         http.httpBasic(withDefaults());
         return http.build();
