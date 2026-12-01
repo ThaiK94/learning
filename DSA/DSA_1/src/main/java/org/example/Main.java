@@ -5,7 +5,7 @@ package org.example;
 public class Main {
     static void main() {
         int nums[] = {5,7,8,9, 15, 24, 34, 46};
-        int target = 34;
+        int target = 46;
 
         int result1 = binarySearch(nums, target);
         int result2 = linearSearch(nums, target);
@@ -23,7 +23,7 @@ public class Main {
 
     public static int linearSearch(int[] arr, int target) {
         int count=0;
-        for(int i = 0; i < arr.length - 1; i++){
+        for(int i = 0; i < arr.length; i++){
             count++;
             if(arr[i] == target){
                 System.out.println("Linear search took " + count + " steps!");
