@@ -8,6 +8,7 @@ public class Main {
         int nums[] = {18, 6, 11,9 ,29 ,14 ,16 ,4 ,23 ,8 ,26};
         int bubbleResult[] = bubbleSort(Arrays.copyOf(nums, nums.length));
 
+
         System.out.println("Before sorting");
         for(int num:nums){
             System.out.print(num+" ");
@@ -26,7 +27,7 @@ public class Main {
         int temp;
 
         for(int i =0; i<nums.length; i++){
-            for(int j = 0; j< nums.length-1;j++){
+            for(int j = 0; j< nums.length-i-1;j++){
                 if(nums[j] > nums[j+1]){
                     temp = nums[j];
                     nums[j]=nums[j+1];
