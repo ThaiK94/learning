@@ -8,6 +8,8 @@ public class Main {
         int nums[] = {18, 6, 11,9 ,29 ,14 ,16 ,4 ,23 ,8 ,26};
         int bubbleResult[] = bubbleSort(Arrays.copyOf(nums, nums.length));
         int selectionResult[] = selectionSort(Arrays.copyOf(nums, nums.length));
+        int insertionResult[] = insertionSort(Arrays.copyOf(nums, nums.length));
+
         System.out.println("Before sorting");
         for(int num:nums){
             System.out.print(num+" ");
@@ -23,6 +25,12 @@ public class Main {
         System.out.println();
         System.out.println("After sorting using Selection Sort");
         for(int num: selectionResult){
+            System.out.print(num+" ");
+        }
+
+        System.out.println();
+        System.out.println("After sorting using Insertion Sort");
+        for(int num: insertionResult){
             System.out.print(num+" ");
         }
 
@@ -60,6 +68,22 @@ public class Main {
             nums[minIndex] = nums[i];
             nums[i] = temp;
 
+        }
+        return nums;
+    }
+
+
+    public static int[] insertionSort(int[] nums){
+        //{3,2,1}
+
+        for(int i =1; i<nums.length; i++){
+            int key = nums[i];
+            int j = i-1;
+            while(j>= 0 && nums[j]>key){
+                nums[j+1] = nums[j];
+                j--;
+            }
+            nums[j+1] = key;
         }
         return nums;
     }
