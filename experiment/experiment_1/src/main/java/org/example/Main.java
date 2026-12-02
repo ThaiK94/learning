@@ -16,6 +16,7 @@ public class Main {
 
         List<Integer> myArr = new ArrayList<>();
         myArr.add(3);
+
         System.out.println(myArr);
     }
 }
