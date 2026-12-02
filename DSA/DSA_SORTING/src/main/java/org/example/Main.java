@@ -97,6 +97,8 @@ public class Main {
     }
 
     //VERY IMPORTANT QUICK SORT MAKE SURE U UNDERSTAND
+    //O(nlogn) most of the time but is O(n^2) if the pivot is on the extreme low or high, wont be able to split
+    //the arr during partition so basically your just going through every element in arr
     public static int[] quickSort(int[] arr, int low, int high){
         if(low<high){
             
