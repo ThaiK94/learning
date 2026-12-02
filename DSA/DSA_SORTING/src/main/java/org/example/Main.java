@@ -7,19 +7,26 @@ public class Main {
     static void main() {
         int nums[] = {18, 6, 11,9 ,29 ,14 ,16 ,4 ,23 ,8 ,26};
         int bubbleResult[] = bubbleSort(Arrays.copyOf(nums, nums.length));
-
-
+        int selectionResult[] = selectionSort(Arrays.copyOf(nums, nums.length));
         System.out.println("Before sorting");
         for(int num:nums){
             System.out.print(num+" ");
         }
 
         System.out.println();
-        System.out.println("After sorting");
+        System.out.println("After sorting using Bubble Sort");
 
         for(int num: bubbleResult){
             System.out.print(num+" ");
         }
+
+        System.out.println();
+        System.out.println("After sorting using Selection Sort");
+        for(int num: selectionResult){
+            System.out.print(num+" ");
+        }
+
+
     }
 
     public static int[] bubbleSort(int[] nums) {
@@ -34,6 +41,25 @@ public class Main {
                     nums[j+1] = temp;
                 }
             }
+        }
+        return nums;
+    }
+
+    public static int[] selectionSort(int[] nums){
+        //{18, 6, 11,9 ,29 ,14 ,16 ,4 ,23 ,8 ,26};
+        int minIndex;
+        int temp;
+        for(int i = 0; i < nums.length-1; i++){
+            minIndex=i;
+            for(int j =i+1; j< nums.length;j++){
+                if(nums[minIndex] > nums[j]){
+                    minIndex = j;
+                }
+            }
+            temp = nums[minIndex];
+            nums[minIndex] = nums[i];
+            nums[i] = temp;
+
         }
         return nums;
     }
