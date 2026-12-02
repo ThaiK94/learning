@@ -80,6 +80,7 @@ public class Main {
     }
 
 
+    //O(n) on nearly sorted arrs so good on nearly sorted or small arrays
     public static int[] insertionSort(int[] nums){
         //{3,2,1}
 
