@@ -1,6 +1,6 @@
 import { type Questions } from "../types/questions";
 
-const questions :Questions[]  = [
+export const questions :Questions[]  = [
   {
     id: 3457,
     question: "What language is React based on?",
