@@ -2,16 +2,16 @@ type ButtonProp = {
   textColor: string;
   bgColor: string;
   onClick: () => void;
-  text: string;
+  children: React.ReactNode
 };
 
-export function Button({ textColor, bgColor, onClick, text }: ButtonProp) {
+export function Button({ textColor, bgColor, onClick, children }: ButtonProp) {
   return (
     <button
       style={{ backgroundColor: bgColor, color: textColor }}
       onClick={onClick}
     >
-      {text}
+      {children}
     </button>
   );
 }

@@ -33,15 +33,15 @@ export function HomePage() {
             <Button
               bgColor={"#7950f2"}
               textColor={"#fff"}
-              onClick={handlePrevious}
-              text={"Previous"}
-            />
+              onClick={handlePrevious}>
+              Previous <span>👈</span>
+            </Button>
             <Button
-              bgColor={"##7950f2"}
+              bgColor={"#7950f2"}
               textColor={"#fff"}
-              onClick={handleNext}
-              text={"Next"}
-            />
+              onClick={handleNext}>
+              <span>👉</span> Next
+            </Button>
           </div>
         </div>
       )}
