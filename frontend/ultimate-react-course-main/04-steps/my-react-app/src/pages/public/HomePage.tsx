@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Button } from "./components/Button";
 
 const messages = [
   "Learn React ⚛️",
@@ -29,18 +30,18 @@ export function HomePage() {
             {step == 0 ? "Hello" : `Step ${step}: ${messages[step - 1]}`}
           </p>
           <div className="buttons">
-            <button
-              style={{ backgroundColor: "#7950f2", color: "#fff" }}
+            <Button
+              bgColor={"#7950f2"}
+              textColor={"#fff"}
               onClick={handlePrevious}
-            >
-              Previous
-            </button>
-            <button
-              style={{ backgroundColor: "#7950f2", color: "#fff" }}
+              text={"Previous"}
+            />
+            <Button
+              bgColor={"##7950f2"}
+              textColor={"#fff"}
               onClick={handleNext}
-            >
-              Next
-            </button>
+              text={"Next"}
+            />
           </div>
         </div>
       )}
