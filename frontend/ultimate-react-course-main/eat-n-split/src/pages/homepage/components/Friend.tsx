@@ -1,4 +1,5 @@
 import type { Friend } from "../../../types/friend";
+import { Button } from "./Button";
 
 type FriendProp = {
   friend: Friend;
@@ -24,7 +25,8 @@ export function Friend({ friend }: FriendProp) {
           <p className="">You and {friend.name} are even!</p>
         )}
       </div>
-      <button className="bg-amber-500 rounded-md px-3 h-fit py-1">Select</button>
+      <Button className="px-3">Select</Button>
+      
     </li>
   );
 }
