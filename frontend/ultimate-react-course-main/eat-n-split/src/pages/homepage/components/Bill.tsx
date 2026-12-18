@@ -1,6 +1,11 @@
+import type { Friend } from "../../../types/friend";
 import { Button } from "./Button";
 
-export function Bill() {
+type BillProp = {
+  selectedFriend: Friend
+}
+
+export function Bill({selectedFriend}: BillProp) {
   const row = "grid grid-cols-2 items-center gap-4";
   const field = "min-w-0 rounded-md border bg-white px-2 ";
   return (
@@ -17,15 +22,15 @@ export function Bill() {
       </div>
 
       <div className={row}>
-        <label htmlFor="other_expenses">👯 X expenses</label>
-        <input className={field} type="text" />
+        <label htmlFor="other_expenses">👯 {selectedFriend ? `${selectedFriend.name}`: "X"} expenses</label>
+        <input className={field} type="text" disabled/>
       </div>
 
       <div className={row}>
         <label htmlFor="">🤑 Who is paying the bill?</label>
         <select name="" id="" className={`field ${`text-center bg-white`}`}>
-          <option value="">You</option>
-          <option value="">X</option>
+          <option value="user">You</option>
+          <option value="X">X</option>
         </select>
       </div>
 
