@@ -3,17 +3,22 @@ import { Button } from "./Button";
 
 type FriendProp = {
   friend: FriendType;
-  onSelectedFriend: (selectedFriend: FriendType) => void
+  onSelectedFriend: (selectedFriend: FriendType) => void,
+  selectedFriend: FriendType | null
 };
 
-export function Friend({ friend, onSelectedFriend }: FriendProp) {
+export function Friend({ friend, onSelectedFriend, selectedFriend }: FriendProp) {
+
+  const isSelected =  selectedFriend?.id == friend.id;
 
   function handleOnSelectedFriend(){
     onSelectedFriend(friend);
+
   }
 
+
   return (
-    <li className="flex justify-start items-center">
+    <li className={`flex justify-start hover:bg-orange-50 items-center ${isSelected && "bg-orange-50"}`}>
       <img
         className="pr-3 rounded-full max-w-full h-auto"
         src={friend.image}
@@ -35,7 +40,7 @@ export function Friend({ friend, onSelectedFriend }: FriendProp) {
           <p className="">You and {friend.name} are even!</p>
         )}
       </div>
-      <Button onClick={handleOnSelectedFriend} className="px-3 ml-3">Select</Button>
+      <Button onClick={handleOnSelectedFriend} className="px-3 ml-3">{isSelected ? "Close" : "Selected"}</Button>
     </li>
   );
 }

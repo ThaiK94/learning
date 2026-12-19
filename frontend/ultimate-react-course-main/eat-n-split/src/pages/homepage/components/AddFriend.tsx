@@ -5,7 +5,7 @@ import type { Friend } from "../../../types/friend";
 
 type AddFriendProp = {
   onAddFriend: (friend: Friend)=> void,
-  setShowAddFriend: (bool : boolean)=>void
+  setShowAddFriend: (bool : boolean)=>void,
 }
 
 export function AddFriend({onAddFriend, setShowAddFriend}: AddFriendProp) {
